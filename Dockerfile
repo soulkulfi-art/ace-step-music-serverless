@@ -19,8 +19,9 @@ RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir git+https://github.com/ace-step/ACE-Step.git
 
 # Build-time smoke test so broken images never publish to GHCR
-RUN python -c "from acestep.pipeline_ace_step import ACEStepPipeline; print('ACE-Step import OK')"
+RUN python -c "from acestep.pipeline_ace_step import ACEStepPipeline; import soundfile; print('ACE-Step import OK')"
 
 COPY handler.py /app/handler.py
+RUN python -m py_compile /app/handler.py
 
 CMD ["python", "-u", "/app/handler.py"]
